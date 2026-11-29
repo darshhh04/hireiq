@@ -11,7 +11,7 @@ The platform combines **speech-to-text, LLM-based evaluation, NLP analysis, asyn
 - 🗣️ Speech-to-text transcription using OpenAI Whisper
 - 🔊 Audio normalization and chunking with PyDub
 - ⚡ Asynchronous audio processing with Celery and Redis
-- 🧠 Rubric-based answer evaluation using GPT-4o / Google Gemini
+- 🧠 Rubric-based answer evaluation using Google Gemini
 - 📋 Structured LLM responses validated with Pydantic
 - 🔑 YAML-configured scoring rubrics for different question types
 - 🔍 Keyword and entity extraction using spaCy
@@ -24,8 +24,6 @@ The platform combines **speech-to-text, LLM-based evaluation, NLP analysis, asyn
 - 👥 Candidate list and score comparison
 - 🔊 Interview session transcript replay
 - 📝 Question bank and rubric configuration management
-- ⚖️ AI bias review and mitigation documentation
-- 🧪 End-to-end and pipeline testing
 
 ---
 
@@ -33,7 +31,7 @@ The platform combines **speech-to-text, LLM-based evaluation, NLP analysis, asyn
 
 ### Frontend
 
-- React 18
+- React 19
 - TypeScript
 - Vite
 - MediaRecorder API
@@ -48,7 +46,7 @@ The platform combines **speech-to-text, LLM-based evaluation, NLP analysis, asyn
 ### AI & NLP
 
 - OpenAI Whisper — speech-to-text
-- OpenAI GPT-4o / Google Gemini — answer evaluation
+- Google Gemini — answer evaluation
 - spaCy — keyword and entity extraction
 - VADER — sentiment analysis
 
@@ -60,7 +58,7 @@ The platform combines **speech-to-text, LLM-based evaluation, NLP analysis, asyn
 
 ### Reporting
 
-- ReportLab / WeasyPrint
+- ReportLab
 - PDF report generation
 - Radar chart visualization
 
@@ -70,8 +68,6 @@ The platform combines **speech-to-text, LLM-based evaluation, NLP analysis, asyn
 - Docker Compose
 - PostgreSQL
 - Redis
-- pytest
-- Playwright
 
 ---
 
@@ -158,7 +154,7 @@ Whisper converts recorded candidate responses into text while supporting asynchr
 
 ### LLM Evaluation
 
-GPT-4o or Google Gemini evaluates answers against the configured rubric and produces structured JSON output.
+Google Gemini evaluates answers against the configured rubric and produces structured JSON output.
 
 ### spaCy
 
@@ -243,8 +239,6 @@ Celery workers process tasks such as:
 
 Redis acts as the task queue broker.
 
-The frontend can poll task status while processing is underway.
-
 ---
 
 ## 🔐 Security & Data Handling
@@ -273,32 +267,7 @@ The system includes:
 - Configurable, transparent scoring rubrics
 - Structured evaluation outputs
 - Separate confidence and sentiment signals
-- Bias review documentation
 - Human review through the hiring manager dashboard
-
----
-
-## 🧪 Testing
-
-The project includes testing for the major parts of the system.
-
-### Backend Testing
-
-- Transcription pipeline tests
-- Evaluation pipeline tests
-- API behavior tests
-- Structured response validation
-
-### End-to-End Testing
-
-Playwright is used to test the complete interview flow, including:
-
-- Starting an interview
-- Displaying questions
-- Recording responses
-- Submitting responses
-- Processing evaluation results
-- Reviewing candidate results
 
 ---
 
@@ -309,7 +278,7 @@ Playwright is used to test the complete interview flow, including:
 - PostgreSQL
 - Redis
 - Docker & Docker Compose
-- OpenAI API key and/or Google Gemini API key
+- Google Gemini API key
 - FFmpeg for audio processing where required by the local environment
 
 ---
@@ -319,22 +288,19 @@ Playwright is used to test the complete interview flow, including:
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/darshhh04/hireiq.git
 cd hireiq
 ```
 
 ### 2. Configure environment variables
 
-Create the required environment configuration for the backend.
-
-Example:
+Copy `.env.example` to `.env` in the project root and add your Gemini key:
 
 ```env
-DATABASE_URL=postgresql://username:password@localhost:5432/hireiq
-REDIS_URL=redis://localhost:6379/0
-
-OPENAI_API_KEY=your_openai_api_key
-GEMINI_API_KEY=your_gemini_api_key
+DATABASE_URL=postgresql+psycopg2://hireiq:hireiq@db:5432/hireiq
+REDIS_URL=redis://redis:6379/0
+GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-3.5-flash
 ```
 
 Keep API keys server-side and never commit them to Git.
@@ -421,8 +387,7 @@ hireiq/
 - Built a hiring manager dashboard
 - Added candidate comparison and transcript review
 - Implemented Celery + Redis asynchronous processing
-- Added testing for core and end-to-end workflows
-- Documented AI bias and responsible evaluation considerations
+- Added anti-bias instructions to the evaluation prompt
 
 ---
 
@@ -443,7 +408,7 @@ Through HireIQ, the project demonstrates practical experience with:
 - PostgreSQL database design
 - PDF generation
 - Docker-based multi-service applications
-- AI evaluation and bias considerations
+- LLM evaluation and bias considerations
 
 ---
 
@@ -451,6 +416,8 @@ Through HireIQ, the project demonstrates practical experience with:
 
 Potential improvements include:
 
+- Automated backend and end-to-end tests
+- A written bias review
 - Real-time interview feedback
 - Additional speech and prosody analysis
 - More advanced confidence modeling
