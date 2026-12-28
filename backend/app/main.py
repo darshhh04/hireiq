@@ -13,7 +13,11 @@ app = FastAPI(title="HireIQ")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:5174").split(","),
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "https://hireiq-darshan.netlify.app",
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
